@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Implementasi Algoritma</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin: 30px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+        .box {
+            margin: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Implementasi Algoritma Searching & Sorting</h1>
+
+<div class="box">
+    <h2>Input Data (Pisahkan dengan koma)</h2>
+    <input type="text" id="dataInput" placeholder="Contoh: 5,3,8,1,2">
+</div>
+
+<div class="box">
+    <h2>Searching</h2>
+    <input type="number" id="searchValue" placeholder="Angka yang dicari">
+    <button onclick="linearSearch()">Linear Search</button>
+    <button onclick="binarySearch()">Binary Search</button>
+    <p id="searchResult"></p>
+</div>
+
+<div class="box">
+    <h2>Sorting</h2>
+    <button onclick="bubbleSort()">Bubble Sort</button>
+    <button onclick="mergeSortCall()">Merge Sort</button>
+    <button onclick="quickSortCall()">Quick Sort</button>
+    <p id="sortResult"></p>
+</div>
+
+<script>
+function getData() {
+    return document.getElementById("dataInput").value
+        .split(",")
+        .map(Number);
+}
+
+// ================= LINEAR SEARCH =================
+function linearSearch() {
+    let data = getData();
+    let value = parseInt(document.getElementById("searchValue").value);
+
+    for (let i = 0; i < data.length; i++) {
+        if (data[i] === value) {
+            document.getElementById("searchResult").innerHTML =
+                "Linear: Ditemukan di index " + i;
+            return;
+        }
+    }
+    document.getElementById("searchResult").innerHTML =
+        "Linear: Data tidak ditemukan";
+}
+
+// ================= BINARY SEARCH =================
+function binarySearch() {
+    let data = getData().sort((a,b)=>a-b);
+    let value = parseInt(document.getElementById("searchValue").value);
+
+    let left = 0;
+    let right = data.length - 1;
+
+    while (left <= right) {
+        let mid = Math.floor((left + right) / 2);
+
+        if (data[mid] === value) {
+            document.getElementById("searchResult").innerHTML =
+                "Binary: Ditemukan di index " + mid +
+                " (Data diurutkan dulu: " + data.join(", ") + ")";
+            return;
+        } else if (data[mid] < value) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+
+    document.getElementById("searchResult").innerHTML =
+        "Binary: Data tidak ditemukan (Data diurutkan: " + data.join(", ") + ")";
+}
+
+// ================= BUBBLE SORT =================
+function bubbleSort() {
+    let data = getData();
+    let n = data.length;
+
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n - 1; j++) {
+            if (data[j] > data[j+1]) {
+                [data[j], data[j+1]] = [data[j+1], data[j]];
+            }
+        }
+    }
+
+    document.getElementById("sortResult").innerHTML =
+        "Bubble Sort: " + data.join(", ");
+}
+
+// ================= MERGE SORT =================
+function mergeSort(arr) {
+    if (arr.length <= 1) return arr;
+
+    let mid = Math.floor(arr.length / 2);
+    let left = mergeSort(arr.slice(0, mid));
+    let right = mergeSort(arr.slice(mid));
+
+    return merge(left, right);
+}
+
+function merge(left, right) {
+    let result = [];
+    while (left.length && right.length) {
+        if (left[0] < right[0]) {
+            result.push(left.shift());
+        } else {
+            result.push(right.shift());
+        }
+    }
+    return result.concat(left, right);
+}
+
+function mergeSortCall() {
+    let data = getData();
+    let sorted = mergeSort(data);
+
+    document.getElementById("sortResult").innerHTML =
+        "Merge Sort: " + sorted.join(", ");
+}
+
+// ================= QUICK SORT =================
+function quickSort(arr) {
+    if (arr.length <= 1) return arr;
+
+    let pivot = arr[arr.length - 1];
+    let left = [];
+    let right = [];
+
+    for (let i = 0; i < arr.length - 1; i++) {
+        if (arr[i] < pivot) {
+            left.push(arr[i]);
+        } else {
+            right.push(arr[i]);
+        }
+    }
+
+    return [...quickSort(left), pivot, ...quickSort(right)];
+}
+
+function quickSortCall() {
+    let data = getData();
+    let sorted = quickSort(data);
+
+    document.getElementById("sortResult").innerHTML =
+        "Quick Sort: " + sorted.join(", ");
+}
+</script>
+
+</body>
+  </html>
